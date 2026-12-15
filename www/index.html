@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#f6f7fb">
+<title>생일 달력</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="title"><span class="logo">🎂</span> 생일 달력</div>
+    <button id="todayBtn" class="chip">오늘</button>
+  </header>
+
+  <section class="card cal">
+    <div class="cal-head">
+      <button id="prev" class="icon" aria-label="이전 달">‹</button>
+      <h2 id="monthLabel"></h2>
+      <button id="next" class="icon" aria-label="다음 달">›</button>
+    </div>
+    <div class="weekdays"><span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span></div>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section class="list-wrap">
+    <h3 id="selTitle"></h3>
+    <div id="selList" class="list"></div>
+    <h3 class="upcoming-h">다가오는 생일</h3>
+    <div id="upList" class="list"></div>
+  </section>
+</div>
+
+<button id="fab" class="fab" aria-label="생일 추가">+</button>
+
+<div id="sheet" class="overlay hidden">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h2 id="sheetTitle">생일 추가</h2>
+    <label>이름<input id="fName" type="text" maxlength="20" placeholder="이름"></label>
+    <div class="row">
+      <label>월<select id="fMonth"></select></label>
+      <label>일<select id="fDay"></select></label>
+      <label>출생연도<input id="fYear" type="number" inputmode="numeric" placeholder="선택" min="1900" max="2100"></label>
+    </div>
+    <label>메모<input id="fMemo" type="text" maxlength="60" placeholder="선택"></label>
+    <div class="actions">
+      <button id="delBtn" class="btn danger hidden">삭제</button>
+      <span class="spacer"></span>
+      <button id="cancelBtn" class="btn ghost">취소</button>
+      <button id="saveBtn" class="btn primary">저장</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
