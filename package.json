@@ -10,5 +10,8 @@
     "@capacitor/cli": "^8.7.1",
     "@capacitor/core": "^9.2.0",
     "@capacitor/local-notifications": "^9.0.0"
+  },
+  "devDependencies": {
+    "@fontsource/nanum-gothic": "^5.3.1"
   }
 }
