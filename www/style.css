@@ -1,7 +1,9 @@
+@font-face{font-family:'NanumSquare';font-weight:400;font-display:swap;src:url(fonts/NanumSquareR.woff2) format('woff2')}
+@font-face{font-family:'NanumSquare';font-weight:700;font-display:swap;src:url(fonts/NanumSquareB.woff2) format('woff2')}
 :root{--bg:#f6f7fb;--card:#fff;--text:#1d2033;--sub:#8a8fa6;--line:#eceef5;--accent:#5b6cff;--accent-soft:#eceeff;--sun:#ef5b6c;--sat:#4b8bf5;--pink:#ff6b9a}
 @media(prefers-color-scheme:dark){:root{--bg:#12131a;--card:#1c1e29;--text:#eef0fa;--sub:#8c91aa;--line:#2a2d3b;--accent:#8591ff;--accent-soft:#2a2e52}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Roboto","Noto Sans KR","Malgun Gothic",sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"NanumSquare","나눔스퀘어",system-ui,sans-serif}
 header{display:flex;justify-content:space-between;align-items:center;margin:4px 4px 14px}
 .title{font-size:20px;font-weight:700;letter-spacing:-.3px}
 .logo{margin-right:4px}
@@ -106,3 +108,14 @@ button,input,select{font-family:inherit}
 .day .nm{display:block;white-space:nowrap;text-overflow:ellipsis;max-height:none;-webkit-line-clamp:unset}
 .day .num{flex:none}
 .day.today .num{flex:none;min-width:28px;min-height:28px}
+
+.cal-head h2{font-size:18px}
+.weekdays span{font-size:14px;padding:6px 0}
+.day{font-size:14px}
+.day .lunar{font-size:9px}
+.day .nm{font-size:9.5px;padding:2px 3px}
+.day.today .num{width:24px;height:24px;min-width:24px;min-height:24px;font-size:13px}
+.today-ico{width:32px;height:32px;font-size:14px;border-width:1.5px}
+.cal-head .icon svg{width:18px;height:18px}.cal-head .plus svg{width:21px;height:21px}
+.item .name{font-size:14px}.item .meta{font-size:11px}.badge{font-size:11px}
+.sheet h2{font-size:16px}label{font-size:11px}input,select{font-size:14px}.btn{font-size:13px}
