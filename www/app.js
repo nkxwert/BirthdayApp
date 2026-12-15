@@ -9,11 +9,15 @@
   let selected = ymd(now.getFullYear(), now.getMonth(), now.getDate());
   let editing = null;
 
+  const hue = id => { let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 5; return h; };
+  let lf = null; try { lf = new Intl.DateTimeFormat('ko-u-ca-chinese', { month: 'numeric', day: 'numeric' }); } catch (e) {}
+  const lunar = dt => { if (!lf) return ''; try { const p = lf.formatToParts(dt); const g = t => (p.find(x => x.type === t) || {}).value || ''; return `${g('month').replace(/\D/g, '')}/${g('day').replace(/\D/g, '')}`; } catch (e) { return ''; } };
   const save = () => { localStorage.setItem(KEY, JSON.stringify(items)); scheduleNotifications(); };
   const onDay = (m, d) => items.filter(b => b.month === m && b.day === d);
 
   function render() {
     $('monthLabel').textContent = `${view.y}년 ${view.m + 1}월`;
+    $('todayNum').textContent = now.getDate();
     const first = new Date(view.y, view.m, 1).getDay();
     const start = new Date(view.y, view.m, 1 - first);
     const g = $('grid'); g.innerHTML = '';
@@ -27,8 +31,8 @@
       b.className = 'day' + (dt.getMonth() !== view.m ? ' out' : '') + (s === todayStr ? ' today' : '') +
         (s === selected ? ' sel' : '') + (dt.getDay() === 0 ? ' sun-d' : dt.getDay() === 6 ? ' sat-d' : '');
       const list = onDay(dt.getMonth(), dt.getDate());
-      const nm = list.slice(0, 2).map(x => `<span class="nm">${esc(x.name)}</span>`).join('') + (list.length > 2 ? `<span class="nm more">+${list.length - 2}</span>` : '');
-      b.innerHTML = `<span class="num">${dt.getDate()}</span><span class="names">${nm}</span>`;
+      const nm = list.slice(0, 3).map(x => `<span class="nm c${hue(x.id)}">${esc(x.name)}</span>`).join('') + (list.length > 3 ? `<span class="nm more">+${list.length - 3}</span>` : '');
+      b.innerHTML = `<span class="num">${dt.getDate()}</span><span class="lunar">${lunar(dt)}</span><span class="names">${nm}</span>`;
       b.dataset.date = s;
       b.onclick = () => {
         if (dragged) return;
