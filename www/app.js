@@ -19,6 +19,7 @@
     const g = $('grid'); g.innerHTML = '';
     const todayStr = ymd(now.getFullYear(), now.getMonth(), now.getDate());
     const rows = Math.ceil((first + new Date(view.y, view.m + 1, 0).getDate()) / 7);
+    g.style.setProperty('--rows', rows);
     for (let i = 0; i < rows * 7; i++) {
       const dt = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
       const s = ymd(dt.getFullYear(), dt.getMonth(), dt.getDate());
@@ -26,12 +27,19 @@
       b.className = 'day' + (dt.getMonth() !== view.m ? ' out' : '') + (s === todayStr ? ' today' : '') +
         (s === selected ? ' sel' : '') + (dt.getDay() === 0 ? ' sun-d' : dt.getDay() === 6 ? ' sat-d' : '');
       const list = onDay(dt.getMonth(), dt.getDate());
-      const dots = list.slice(0, 3).map(() => '<i class="dot"></i>').join('') + (list.length > 3 ? '<span class="more">+</span>' : '');
-      b.innerHTML = `<span class="num">${dt.getDate()}</span><span class="dots">${dots}</span>`;
-      b.onclick = () => { selected = s; if (dt.getMonth() !== view.m) { view = { y: dt.getFullYear(), m: dt.getMonth() }; } render(); };
+      const nm = list.slice(0, 2).map(x => `<span class="nm">${esc(x.name)}</span>`).join('') + (list.length > 2 ? `<span class="nm more">+${list.length - 2}</span>` : '');
+      b.innerHTML = `<span class="num">${dt.getDate()}</span><span class="names">${nm}</span>`;
+      b.dataset.date = s;
+      b.onclick = () => {
+        if (dragged) return;
+        selected = s;
+        if (dt.getMonth() !== view.m) view = { y: dt.getFullYear(), m: dt.getMonth() };
+        render();
+        if (onDay(dt.getMonth(), dt.getDate()).length) openDay(); else openSheet();
+      };
       g.appendChild(b);
     }
-    renderSelected(); renderUpcoming();
+    renderUpcoming();
   }
 
   function itemEl(b, badge) {
@@ -41,15 +49,19 @@
       <div class="info"><div class="name">${esc(b.name)}</div>
       <div class="meta">${b.month + 1}월 ${b.day}일${b.year ? ` · ${b.year}년생` : ''}${b.memo ? ' · ' + esc(b.memo) : ''}</div></div>
       ${badge ? `<span class="badge ${badge === 'D-DAY' ? 'now' : ''}">${badge}</span>` : ''}`;
-    el.onclick = () => openSheet(b);
+    el.onclick = () => { closeAll(); openSheet(b); };
     return el;
   }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  function openDay() {
+    renderSelected();
+    $('daySheet').classList.remove('hidden');
+  }
   function renderSelected() {
     const [y, m, d] = selected.split('-').map(Number);
     const wd = '일월화수목금토'[new Date(y, m - 1, d).getDay()];
-    $('selTitle').textContent = `${m}월 ${d}일 (${wd})`;
+    $('dayTitle').textContent = `${m}월 ${d}일 (${wd})`;
     const box = $('selList'); box.innerHTML = '';
     const list = onDay(m - 1, d);
     if (!list.length) box.innerHTML = '<div class="empty">이 날은 등록된 생일이 없어요</div>';
@@ -68,8 +80,8 @@
   function renderUpcoming() {
     const t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const box = $('upList'); box.innerHTML = '';
-    const list = items.map(b => ({ b, dt: nextOccur(b) })).sort((a, c) => a.dt - c.dt).slice(0, 5);
-    if (!list.length) box.innerHTML = '<div class="empty">+ 버튼으로 첫 생일을 추가해 보세요</div>';
+    const list = items.map(b => ({ b, dt: nextOccur(b) })).sort((a, c) => a.dt - c.dt).slice(0, 30);
+    if (!list.length) box.innerHTML = '<div class="empty">등록된 생일이 없어요</div>';
     list.forEach(({ b, dt }) => {
       const diff = Math.round((dt - t) / 864e5);
       box.appendChild(itemEl(b, diff === 0 ? 'D-DAY' : `D-${diff}`));
@@ -101,6 +113,30 @@
     if (!b) setTimeout(() => $('fName').focus(), 100);
   }
   const closeSheet = () => $('sheet').classList.add('hidden');
+  const closeAll = () => { ['daySheet', 'upPanel'].forEach(i => $(i).classList.add('hidden')); };
+  $('dayClose').onclick = closeAll;
+  $('daySheet').onclick = e => { if (e.target === $('daySheet')) closeAll(); };
+  $('dayAdd').onclick = () => { closeAll(); openSheet(); };
+  const openUp = () => { renderUpcoming(); $('upPanel').classList.remove('hidden'); };
+  $('pullBtn').onclick = openUp;
+  $('upClose').onclick = closeAll;
+  $('upPanel').onclick = e => { if (e.target === $('upPanel')) closeAll(); };
+  let dragged = false;
+  (() => {
+    let sx, sy, on = false;
+    const cal = $('cal');
+    cal.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; on = true; dragged = false; });
+    cal.addEventListener('pointerup', e => {
+      if (!on) return; on = false;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx) * 1.3) { dragged = true; if (dy > 0) openUp(); }
+      else if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.3) { dragged = true; (dx < 0 ? $('next') : $('prev')).click(); }
+    });
+    cal.addEventListener('pointercancel', () => on = false);
+    let py = null; const pn = $('panel');
+    pn.addEventListener('pointerdown', e => py = e.clientY);
+    pn.addEventListener('pointerup', e => { if (py !== null && py - e.clientY > 60) closeAll(); py = null; });
+  })();
 
   $('fMonth').onchange = () => fillDays();
   $('fab').onclick = () => openSheet();

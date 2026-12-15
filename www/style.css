@@ -2,7 +2,6 @@
 @media(prefers-color-scheme:dark){:root{--bg:#12131a;--card:#1c1e29;--text:#eef0fa;--sub:#8c91aa;--line:#2a2d3b;--accent:#8591ff;--accent-soft:#2a2e52}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Noto Sans KR","Pretendard",Roboto,sans-serif}
-.app{max-width:520px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 120px}
 header{display:flex;justify-content:space-between;align-items:center;margin:4px 4px 14px}
 .title{font-size:20px;font-weight:700;letter-spacing:-.3px}
 .logo{margin-right:4px}
@@ -52,3 +51,22 @@ input:focus,select:focus{outline:none;border-color:var(--accent)}
 .btn.primary{background:var(--accent);color:#fff}
 .btn.ghost{background:var(--line);color:var(--text)}
 .btn.danger{background:transparent;color:var(--sun)}
+
+html,body{height:100%;overflow:hidden}
+.app{height:100dvh;max-width:520px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));display:flex}
+.cal{flex:1;display:flex;flex-direction:column;background:var(--card);border-radius:28px;padding:12px 8px 6px;box-shadow:0 6px 24px rgba(40,50,100,.07);touch-action:none;user-select:none;min-height:0}
+.cal-head{display:flex;align-items:center;gap:4px;padding:0 4px 6px}
+.cal-head h2{margin:0;font-size:22px;font-weight:700;flex:1;text-align:center}
+.cal-head .chip{margin-left:4px;padding:7px 12px}
+.grid{flex:1;grid-template-rows:repeat(var(--rows,6),1fr);min-height:0}
+.day{aspect-ratio:auto;padding:6px 1px 2px;border-radius:12px;margin:1px;font-size:16px;overflow:hidden;min-height:0}
+.day .names{display:flex;flex-direction:column;gap:2px;width:100%;margin-top:3px;align-items:center}
+.day .nm{font-size:10px;line-height:1.25;max-width:100%;padding:1px 4px;border-radius:6px;background:rgba(255,107,154,.16);color:var(--pink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.day .nm.more{background:transparent}
+.pull{border:0;background:transparent;width:100%;padding:10px 0 8px;display:flex;justify-content:center}
+.pull i{width:44px;height:5px;border-radius:3px;background:var(--line)}
+.top-overlay{position:fixed;inset:0;background:rgba(10,12,30,.45);z-index:9}
+.panel{background:var(--bg);max-width:520px;margin:0 auto;border-radius:0 0 28px 28px;padding:max(18px,env(safe-area-inset-top)) 16px 0;max-height:80dvh;overflow:auto;animation:down .25s ease;touch-action:pan-y}
+.panel h3{margin:6px 6px 12px;font-size:18px}
+@keyframes down{from{transform:translateY(-40px);opacity:0}}
+.fab{bottom:calc(46px + env(safe-area-inset-bottom))}

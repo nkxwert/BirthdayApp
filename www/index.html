@@ -9,30 +9,37 @@
 </head>
 <body>
 <div class="app">
-  <header>
-    <div class="title"><span class="logo">🎂</span> 생일 달력</div>
-    <button id="todayBtn" class="chip">오늘</button>
-  </header>
-
-  <section class="card cal">
+  <section class="cal" id="cal">
     <div class="cal-head">
       <button id="prev" class="icon" aria-label="이전 달">‹</button>
       <h2 id="monthLabel"></h2>
       <button id="next" class="icon" aria-label="다음 달">›</button>
+      <button id="todayBtn" class="chip">오늘</button>
     </div>
     <div class="weekdays"><span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span></div>
     <div id="grid" class="grid"></div>
-  </section>
-
-  <section class="list-wrap">
-    <h3 id="selTitle"></h3>
-    <div id="selList" class="list"></div>
-    <h3 class="upcoming-h">다가오는 생일</h3>
-    <div id="upList" class="list"></div>
+    <button id="pullBtn" class="pull" aria-label="다가오는 생일 보기"><i></i></button>
   </section>
 </div>
 
 <button id="fab" class="fab" aria-label="생일 추가">+</button>
+
+<div id="upPanel" class="top-overlay hidden">
+  <div class="panel" id="panel">
+    <h3>다가오는 생일</h3>
+    <div id="upList" class="list"></div>
+    <button id="upClose" class="pull up" aria-label="닫기"><i></i></button>
+  </div>
+</div>
+
+<div id="daySheet" class="overlay hidden">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h2 id="dayTitle"></h2>
+    <div id="selList" class="list"></div>
+    <div class="actions"><span class="spacer"></span><button id="dayClose" class="btn ghost">닫기</button><button id="dayAdd" class="btn primary">+ 추가</button></div>
+  </div>
+</div>
 
 <div id="sheet" class="overlay hidden">
   <div class="sheet">
