@@ -24,6 +24,7 @@
     const todayStr = ymd(now.getFullYear(), now.getMonth(), now.getDate());
     const rows = Math.ceil((first + new Date(view.y, view.m + 1, 0).getDate()) / 7);
     g.style.setProperty('--rows', rows);
+    const cap = Math.max(1, Math.floor(((g.clientHeight || 500) / rows - 50) / 21));
     for (let i = 0; i < rows * 7; i++) {
       const dt = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
       const s = ymd(dt.getFullYear(), dt.getMonth(), dt.getDate());
@@ -31,7 +32,7 @@
       b.className = 'day' + (dt.getMonth() !== view.m ? ' out' : '') + (s === todayStr ? ' today' : '') +
         (s === selected ? ' sel' : '') + (dt.getDay() === 0 ? ' sun-d' : dt.getDay() === 6 ? ' sat-d' : '');
       const list = onDay(dt.getMonth(), dt.getDate());
-      const nm = list.slice(0, 3).map(x => `<span class="nm c${hue(x.id)}">${esc(x.name)}</span>`).join('') + (list.length > 3 ? `<span class="nm more">+${list.length - 3}</span>` : '');
+      const nm = list.slice(0, list.length > cap ? cap - 1 : cap).map(x => `<span class="nm c${hue(x.id)}">${esc(x.name)}</span>`).join('') + (list.length > cap ? `<span class="nm more">+${list.length - cap + 1}</span>` : '');
       b.innerHTML = `<span class="num">${dt.getDate()}</span><span class="lunar">${lunar(dt)}</span><span class="names">${nm}</span>`;
       b.dataset.date = s;
       b.onclick = () => {
