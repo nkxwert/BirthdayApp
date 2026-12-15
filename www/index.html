@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#f6f7fb">
+<meta name="theme-color" content="#dbe9fb">
 <title>생일 달력</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -11,27 +11,30 @@
 <div class="app">
   <section class="cal" id="cal">
     <div class="cal-head">
-      <button id="prev" class="icon" aria-label="이전 달"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button id="prev" class="icon" aria-label="이전 달"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <h2 id="monthLabel"></h2>
-      <button id="next" class="icon" aria-label="다음 달"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button id="next" class="icon" aria-label="다음 달"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       <span class="spacer"></span>
-      <button id="fab" class="icon plus" aria-label="생일 추가"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></button>
+      <button id="fab" class="icon" aria-label="생일 추가"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button>
       <button id="todayBtn" class="today-ico" aria-label="오늘"><span id="todayNum"></span></button>
+      <button id="setBtn" class="icon" aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
     <div class="weekdays"><span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span></div>
-    <div id="grid" class="grid"></div>
+    <div class="grid-wrap"><div id="grid" class="grid"></div></div>
     <button id="pullBtn" class="pull" aria-label="다가오는 생일 보기"><i></i></button>
   </section>
 </div>
 
-<div id="upPanel" class="top-overlay hidden">
+<!-- 다가오는 생일 (위에서 내려옴) -->
+<div id="upPanel" class="overlay top hidden">
   <div class="panel" id="panel">
     <h3>다가오는 생일</h3>
     <div id="upList" class="list"></div>
-    <button id="upClose" class="pull up" aria-label="닫기"><i></i></button>
+    <button id="upClose" class="pull" aria-label="닫기"><i></i></button>
   </div>
 </div>
 
+<!-- 날짜별 목록 -->
 <div id="daySheet" class="overlay hidden">
   <div class="sheet">
     <div class="grab"></div>
@@ -41,17 +44,22 @@
   </div>
 </div>
 
+<!-- 추가/수정 -->
 <div id="sheet" class="overlay hidden">
   <div class="sheet">
     <div class="grab"></div>
     <h2 id="sheetTitle">생일 추가</h2>
-    <label>이름<input id="fName" type="text" maxlength="20" placeholder="이름"></label>
+    <label>이름<input id="fName" type="text" maxlength="20" placeholder="이름" autocomplete="off"></label>
     <div class="row">
       <label>월<select id="fMonth"></select></label>
       <label>일<select id="fDay"></select></label>
       <label>출생연도<input id="fYear" type="number" inputmode="numeric" placeholder="선택" min="1900" max="2100"></label>
     </div>
-    <label>메모<input id="fMemo" type="text" maxlength="60" placeholder="선택"></label>
+    <label>메모<input id="fMemo" type="text" maxlength="60" placeholder="선택" autocomplete="off"></label>
+    <div id="fCalRow" class="set-row">
+      <div><b>삼성 캘린더에 표시</b></div>
+      <label class="switch"><input id="fCal" type="checkbox" checked><i></i></label>
+    </div>
     <div class="actions">
       <button id="delBtn" class="btn danger hidden">삭제</button>
       <span class="spacer"></span>
@@ -61,6 +69,35 @@
   </div>
 </div>
 
+<!-- 설정 -->
+<div id="setSheet" class="overlay hidden">
+  <div class="sheet tall">
+    <div class="grab"></div>
+    <h2>설정</h2>
+    <div class="set-card">
+      <div class="set-row">
+        <div><b>삼성 캘린더 연동</b><small>휴대폰 캘린더에 '생일 달력' 캘린더로 생일을 추가해요</small></div>
+        <label class="switch"><input id="sCal" type="checkbox"><i></i></label>
+      </div>
+      <div id="sCalStatus" class="status"></div>
+    </div>
+    <div id="sCalList" class="set-card hidden">
+      <div class="set-sub">캘린더에 표시할 생일</div>
+      <div id="sCalItems"></div>
+    </div>
+    <div class="set-card">
+      <div class="set-row">
+        <div><b>생일 알림</b><small>생일 당일 오전 9시에 알려드려요</small></div>
+        <label class="switch"><input id="sNoti" type="checkbox"><i></i></label>
+      </div>
+    </div>
+    <div class="actions"><span class="spacer"></span><button id="setClose" class="btn primary">완료</button></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="capacitor.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
