@@ -282,6 +282,49 @@
     } catch (e) { console.warn('notifications', e); }
   }
 
+  // ----- year / month picker -----
+  let ymYear = view.y;
+  function renderYM(dir) {
+    $('ymYear').textContent = `${ymYear}년`;
+    const g = $('ymGrid');
+    g.replaceChildren(...Array.from({ length: 12 }, (_, m) => {
+      const b = document.createElement('button');
+      const cnt = items.filter(x => x.month === m).length;
+      b.className = 'ym-m' + (ymYear === view.y && m === view.m ? ' cur' : '') + (ymYear === now.getFullYear() && m === now.getMonth() ? ' now' : '');
+      b.dataset.m = m;
+      b.innerHTML = `${m + 1}월<span class="cnt">${cnt ? '🎂 ' + cnt : ''}</span>`;
+      b.onclick = () => goTo(ymYear, m);
+      return b;
+    }));
+    if (dir) { g.classList.remove('in-next', 'in-prev'); void g.offsetWidth; g.classList.add(dir > 0 ? 'in-next' : 'in-prev'); }
+  }
+  function goTo(y, m) {
+    const dir = Math.sign(new Date(y, m, 1) - new Date(view.y, view.m, 1));
+    view = { y, m };
+    hide('ymSheet');
+    render(dir);
+  }
+  function openYM() { ymYear = view.y; renderYM(); show('ymSheet'); }
+  function editYear() {
+    const btn = $('ymYear');
+    if (btn.querySelector('input')) return;
+    btn.innerHTML = `<input type="number" inputmode="numeric" min="1900" max="2200" value="${ymYear}" aria-label="연도 입력">`;
+    const inp = btn.querySelector('input');
+    inp.focus(); inp.select();
+    const done = () => {
+      const v = parseInt(inp.value, 10);
+      if (v >= 1900 && v <= 2200 && v !== ymYear) { const d = Math.sign(v - ymYear); ymYear = v; renderYM(d); } else renderYM();
+    };
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') inp.blur(); e.stopPropagation(); });
+    inp.addEventListener('blur', done, { once: true });
+  }
+  $('monthBtn').onclick = e => { e.stopPropagation(); openYM(); };
+  $('ymPrev').onclick = () => { ymYear--; renderYM(-1); };
+  $('ymNext').onclick = () => { ymYear++; renderYM(1); };
+  $('ymYear').onclick = editYear;
+  $('ymToday').onclick = () => { selected = ymd(now.getFullYear(), now.getMonth(), now.getDate()); goTo(now.getFullYear(), now.getMonth()); };
+  $('ymClose').onclick = () => hide('ymSheet');
+
   // ----- gestures -----
   (() => {
     let sx = 0, sy = 0, on = false;
@@ -324,7 +367,7 @@
   $('fName').addEventListener('keydown', e => { if (e.key === 'Enter') saveForm(); });
   $('sCal').onchange = e => setCalSync(e.target.checked);
   $('sNoti').onchange = e => { settings.notify = e.target.checked; saveSettings(); scheduleNotifications(); };
-  ['upPanel', 'daySheet', 'sheet', 'setSheet'].forEach(id => $(id).addEventListener('click', e => { if (e.target === $(id)) hide(id); }));
+  ['upPanel', 'daySheet', 'sheet', 'setSheet', 'ymSheet'].forEach(id => $(id).addEventListener('click', e => { if (e.target === $(id)) hide(id); }));
 
   // Android back button closes the top overlay before leaving the app.
   if (AppPlugin) {

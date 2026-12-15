@@ -119,6 +119,22 @@ input.err{border-color:var(--sun);animation:shake .3s}
 .btn.ghost{background:var(--field)}
 .btn.danger{background:transparent;color:var(--sun);padding-left:4px}
 
+/* ---------- year/month picker ---------- */
+.month-btn{border:0;background:transparent;padding:4px 6px;border-radius:10px;transition:background .15s,transform .15s}
+.month-btn:active{background:var(--line);transform:scale(.96)}
+.month-btn h2{margin:0}
+.ym-head{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 12px}
+.ym-year{border:0;background:var(--field);font-size:18px;font-weight:700;padding:8px 18px;border-radius:12px;min-width:110px}
+.ym-year input{width:80px;border:0;background:transparent;font:inherit;text-align:center;outline:none;padding:0;margin:0}
+.ym-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ym-grid.in-next{animation:inNext .28s var(--ease)}.ym-grid.in-prev{animation:inPrev .28s var(--ease)}
+.ym-m{border:0;background:var(--field);padding:14px 0;border-radius:14px;font-size:14px;transition:transform .14s,background .2s}
+.ym-m:active{transform:scale(.93)}
+.ym-m.cur{background:var(--accent);color:#fff;font-weight:700}
+.ym-m.now{outline:1.5px solid var(--accent);outline-offset:-1.5px}
+.ym-m .cnt{display:block;font-size:10px;color:var(--pink);margin-top:3px;min-height:12px}
+.ym-m.cur .cnt{color:#ffd6e4}
+
 /* ---------- settings ---------- */
 .set-card{background:var(--field);border-radius:16px;padding:4px 14px;margin-bottom:10px}
 .set-row{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:14px}
